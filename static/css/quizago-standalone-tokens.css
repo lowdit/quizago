@@ -1,0 +1,15 @@
+/* Fallback tokens — exampleSite sans Minigo. Canon : lowdit-brand tokens + sync-brand. */
+:root {
+  --lowdit-cream: #f6f4ef;
+  --lowdit-white: #fff;
+  --lowdit-night: #151d34;
+  --lowdit-muted: #657083;
+  --lowdit-violet: #4631d4;
+  --lowdit-coral: #c61818;
+  --lowdit-accent-quizago: var(--lowdit-violet);
+  --lowdit-border-subtle: rgb(21 29 52 / 14%);
+  --lowdit-radius-md: 0.65rem;
+  --lowdit-space-3: 0.75rem;
+  --lowdit-space-4: 1rem;
+  --lowdit-space-5: 1.5rem;
+}

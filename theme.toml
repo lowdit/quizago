@@ -1,0 +1,9 @@
+name = "quizago"
+license = "MIT"
+description = "Drill accessibilité Hugo — banque YAML, score local, sans backend"
+homepage = "https://github.com/lowdit/quizago"
+tags = ["accessibility", "quiz", "education"]
+min_version = 0.111
+
+[author]
+  name = "Bertrand Keller"

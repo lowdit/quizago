@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang | default "fr" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ with .Title }}{{ . }} · {{ end }}{{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/quizago-standalone-tokens.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/quizago.css" | relURL }}">
+</head>
+<body class="quizago-standalone lowdit--view-drill">
+  <a class="lowdit-skip-link" href="#lowdit-quiz-main">Aller au quiz</a>
+  <main id="lowdit-quiz-main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ block "foot" . }}{{ end }}
+</body>
+</html>
