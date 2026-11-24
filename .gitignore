@@ -1,0 +1,7 @@
+public/
+resources/
+exampleSite/public/
+exampleSite/resources/
+.hugo_build.lock
+.DS_Store
+node_modules/

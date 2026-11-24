@@ -1,0 +1,8 @@
+baseURL = "http://localhost:1313/"
+title = "Quizago · obligations légales (démo)"
+defaultContentLanguage = "fr"
+theme = "quizago"
+
+[params.quizago]
+  eyebrow = "Module Hugo Lowdit"
+  storageKey = "quizago-obligations-legales-v1"

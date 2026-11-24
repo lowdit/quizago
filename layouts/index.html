@@ -1,0 +1,49 @@
+{{ define "main" }}
+  {{- $bank := site.Data.quiz.bank -}}
+  <div class="lowdit-quiz-app" id="lowdit-quiz-app" data-storage-key="{{ site.Params.quizago.storageKey | default "quizago-run-v1" }}">
+    <header class="lowdit-quiz-header">
+      <p class="lowdit-quiz-eyebrow">{{ site.Params.quizago.eyebrow | default "Quizago" }}</p>
+      <h1>{{ $bank.meta.title | default site.Title }}</h1>
+      {{ with $bank.meta.description }}<p class="lowdit-quiz-lede">{{ . }}</p>{{ end }}
+    </header>
+
+    <section class="lowdit-quiz-stats" aria-label="Votre session" id="lowdit-quiz-stats">
+      <dl>
+        <div><dt>Répondu</dt><dd id="lowdit-quiz-stat-answered">0</dd></div>
+        <div><dt>Correct</dt><dd id="lowdit-quiz-stat-correct">0</dd></div>
+        <div><dt>Précision</dt><dd id="lowdit-quiz-stat-accuracy">—</dd></div>
+        <div><dt>Série</dt><dd id="lowdit-quiz-stat-streak">0</dd></div>
+        <div><dt>Meilleure série</dt><dd id="lowdit-quiz-stat-best">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="lowdit-quiz-question" aria-labelledby="lowdit-quiz-q-title" id="lowdit-quiz-question" hidden>
+      <p class="lowdit-quiz-meta"><span id="lowdit-quiz-q-theme"></span> · Question <span id="lowdit-quiz-q-index"></span></p>
+      <h2 id="lowdit-quiz-q-title"></h2>
+      <div class="lowdit-quiz-choices" id="lowdit-quiz-choices" role="group" aria-labelledby="lowdit-quiz-q-title"></div>
+      <p class="lowdit-quiz-actions">
+        <button type="button" class="lowdit-quiz-btn" id="lowdit-quiz-check" disabled>Vérifier</button>
+        <button type="button" class="lowdit-quiz-btn lowdit-quiz-btn--ghost" id="lowdit-quiz-next" hidden>Question suivante</button>
+      </p>
+    </section>
+
+    <section class="lowdit-quiz-result" id="lowdit-quiz-result" hidden aria-live="polite">
+      <h2 id="lowdit-quiz-result-title" tabindex="-1"></h2>
+      <p id="lowdit-quiz-result-text"></p>
+      {{ with $bank.meta.externalDrill }}
+      <p class="lowdit-quiz-external"><a href="{{ .url }}">{{ .label }}</a></p>
+      {{ end }}
+    </section>
+
+    <section class="lowdit-quiz-empty" id="lowdit-quiz-empty" hidden>
+      <h2>Banque vide</h2>
+      <p>Ajoutez des questions dans <code>data/quiz/bank.yaml</code>.</p>
+    </section>
+  </div>
+{{ end }}
+
+{{ define "foot" }}
+  {{- /* jsonify seul est ré-quoté dans type=application/json (Hugo) → chaîne JSON, pas objet */ -}}
+  <script type="application/json" id="lowdit-quiz-bank-data">{{ site.Data.quiz.bank | jsonify | safeHTML }}</script>
+  <script src="{{ "js/quizago.js" | relURL }}" defer></script>
+{{ end }}

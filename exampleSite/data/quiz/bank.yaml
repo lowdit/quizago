@@ -1,0 +1,197 @@
+meta:
+  title: "Obligations légales — accessibilité numérique (FR)"
+  description: >-
+    Révision du cadre juridique français et européen : qui est concerné, déclaration,
+    schémas, différence obligation / RGAA / WCAG. Contenu pédagogique Lowdit — pas un avis juridique.
+  externalDrill:
+    label: "Drill technique WAS/WCAG (EN) — a11y.quest"
+    url: "https://a11y.quest/"
+
+questions:
+  - id: leg-wad-perimetre
+    theme: Union européenne
+    question: "La directive « Web accessibility » (UE 2016/2102) vise surtout…"
+    choices:
+      - label: "Les sites et applications mobiles du secteur public"
+        correct: true
+      - label: "Tous les sites commerciaux français, sans exception"
+      - label: "Uniquement les documents PDF signés"
+      - label: "Le remplacement du RGAA par WCAG 3.0"
+    explanation: >-
+      Le périmètre historique WAD concerne les organismes du secteur public ; les privés
+      relèvent d'autres cadres (ex. EAA selon activités).
+    source: "https://digital-strategy.ec.europa.eu/en/policies/web-accessibility-directive-standards-and-harmonisation"
+
+  - id: leg-eaa-objet
+    theme: Union européenne
+    question: "L'Acte européen sur l'accessibilité (EAA, 2019/882) concerne principalement…"
+    choices:
+      - label: "Certains produits et services numériques sur le marché intérieur"
+        correct: true
+      - label: "L'abolition de la déclaration d'accessibilité pour le secteur public"
+      - label: "Le RGAA seulement pour l'administration fédérale"
+      - label: "Les normes ISO de cybersécurité"
+    explanation: >-
+      L'EAA élargit les obligations vers le marché (selon catégories), en complément du
+      socle « services publics en ligne ».
+    source: "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en"
+
+  - id: leg-lrn-public
+    theme: Droit français
+    question: "En France, l'article 47 de la loi pour une République numérique cible surtout…"
+    choices:
+      - label: "Les services de communication au public en ligne des personnes morales de droit public"
+        correct: true
+      - label: "Les blogs personnels hébergés à l'étranger"
+      - label: "Les applications mobiles B2B non présentes en magasin"
+      - label: "Les réseaux sociaux privés uniquement"
+    explanation: >-
+      C'est le socle « SCPN » du secteur public ; le détail opérationnel est précisé par
+      décrets, arrêtés et le portail accessibilite.numerique.gouv.fr.
+    source: "https://accessibilite.numerique.gouv.fr/"
+
+  - id: leg-rgaa-nature
+    theme: Normes vs droit
+    question: "Le RGAA est avant tout…"
+    choices:
+      - label: "Un référentiel technique pour contrôler et documenter l'accessibilité"
+        correct: true
+      - label: "Une loi organique qui remplace le Code pénal"
+      - label: "Une certification unique obligatoire pour tout site .fr"
+      - label: "Un équivalent strict du seul EN 301 549 sans lien avec WCAG"
+    explanation: >-
+      Le RGAA opérationnalise WCAG dans un cadre français (tests, glossaire) ; la loi dit
+      qui doit agir, le référentiel dit comment évaluer.
+    source: "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/"
+
+  - id: leg-rgaa-vs-obligation
+    theme: Normes vs droit
+    question: "« Notre site est conforme au RGAA » implique automatiquement…"
+    choices:
+      - label: "Rien de tel sans croiser le périmètre légal et contractuel du client"
+        correct: true
+      - label: "L'exonération de toute obligation EAA"
+      - label: "Un certificat Arcom valable 10 ans"
+      - label: "L'absence de besoin de déclaration d'accessibilité"
+    explanation: >-
+      Conformité technique et couverture juridique ne se confondent pas : secteur, contrat,
+      commande publique et produit peuvent ajouter des exigences.
+    source: "/formations/a11y-legal-fondements-v1/"
+
+  - id: leg-wcag-role
+    theme: Normes vs droit
+    question: "WCAG (W3C) joue surtout le rôle de…"
+    choices:
+      - label: "Critères internationaux mesurables d'accessibilité des contenus"
+        correct: true
+      - label: "Sanctions administratives en France"
+      - label: "Texte du schéma pluriannuel"
+      - label: "Substitut à la déclaration sur le site client"
+    explanation: >-
+      WCAG décrit le « comment » technique ; les obligations opposables viennent des textes
+      nationaux et européens.
+    source: "https://www.w3.org/WAI/standards-guidelines/wcag/"
+
+  - id: leg-declaration-objet
+    theme: Déclaration
+    question: "La déclaration d'accessibilité publiée sert surtout à…"
+    choices:
+      - label: "Rendre visible l'état déclaré et un canal de contact / feedback"
+        correct: true
+      - label: "Prouver une conformité totale sans réserve"
+      - label: "Remplacer toute preuve d'audit"
+      - label: "Éviter la publication d'un schéma pluriannuel"
+    explanation: >-
+      C'est une obligation de transparence pour les entités concernées — pas un certificat.
+    source: "https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/"
+
+  - id: leg-declaration-piege
+    theme: Déclaration
+    question: "Une erreur fréquente sur la déclaration d'accessibilité est de…"
+    choices:
+      - label: "Confondre « déclaration publiée » et « service 100 % conforme »"
+        correct: true
+      - label: "Y indiquer le référentiel utilisé"
+      - label: "Y préciser une date de mise à jour"
+      - label: "Y mentionner un mécanisme de signalement"
+    explanation: >-
+      La déclaration décrit un état audité ou estimé, avec des non-conformités possibles.
+    source: "https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/"
+
+  - id: leg-schema-pluriannuel
+    theme: Schémas
+    question: "Le schéma pluriannuel de mise en accessibilité…"
+    choices:
+      - label: "Planifie la démarche sur plusieurs années pour l'entité concernée"
+        correct: true
+      - label: "Liste uniquement les pages HTML validées XHTML"
+      - label: "Tient lieu de résultat d'audit unique"
+      - label: "Est réservé aux entreprises privées hors EAA"
+    explanation: >-
+      Il cadre la trajectoire organisationnelle ; il ne remplace pas les contrôles ni la déclaration.
+    source: "https://accessibilite.numerique.gouv.fr/obligations/schema-pluriannuel/"
+
+  - id: leg-schema-annuel
+    theme: Schémas
+    question: "Le schéma annuel de mise à jour est surtout l'occasion de…"
+    choices:
+      - label: "Préciser les actions de l'année en cours dans la continuité du pluriannuel"
+        correct: true
+      - label: "Supprimer la déclaration d'accessibilité"
+      - label: "Remplacer le RGAA par WCAG"
+      - label: "Notifier la CNIL uniquement"
+    explanation: >-
+      Pluriannuel = cap ; annuel = feuille de route opérationnelle de l'exercice.
+    source: "https://accessibilite.numerique.gouv.fr/obligations/schema-annuel/"
+
+  - id: leg-crpd
+    theme: Fondements
+    question: "La convention CRPD (ONU), ratifiée par la France, place l'accessibilité au service…"
+    choices:
+      - label: "De la participation des personnes handicapées à la vie sociale"
+        correct: true
+      - label: "Du seul audit RGAA des ministères"
+      - label: "De sanctions Arcom immédiates sur tous les sites"
+      - label: "D'une norme ISO de développement logiciel"
+    explanation: >-
+      C'est un fondement « droits de la personne » ; les lois et directives en déclinent les effets.
+    source: "https://www.ohchr.org/fr/instruments-mechanisms/instruments/convention-rights-persons-disabilities"
+
+  - id: leg-feedback
+    theme: Déclaration
+    question: "Un mécanisme de feedback dans la déclaration vise à…"
+    choices:
+      - label: "Permettre de signaler un problème d'accessibilité rencontré sur le service"
+        correct: true
+      - label: "Collecter des cookies marketing"
+      - label: "Publier automatiquement le schéma pluriannuel"
+      - label: "Remplacer la charte graphique"
+    explanation: >-
+      Complète la transparence : l'usager doit pouvoir alerter l'organisme responsable.
+    source: "https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/"
+
+  - id: leg-marches-publics
+    theme: Commande publique
+    question: "En commande publique, l'accessibilité numérique peut se traduire par…"
+    choices:
+      - label: "Des exigences ou clauses dans les marchés et cahiers des charges"
+        correct: true
+      - label: "L'interdiction de mentionner le RGAA"
+      - label: "Une délégation systématique au seul prestataire sans lien contractuel"
+      - label: "L'exemption totale des intranets"
+    explanation: >-
+      L'achat public est un levier : contractualiser le niveau attendu, pas seulement « faire joli ».
+    source: "https://accessibilite.numerique.gouv.fr/"
+
+  - id: leg-consultant-role
+    theme: Métier
+    question: "Dans ce cadre, le rôle typique d'un consultant accessibilité vis-à-vis de la déclaration est…"
+    choices:
+      - label: "Aider à interpréter, documenter et prioriser — pas signer à la place du responsable"
+        correct: true
+      - label: "Porter seul la responsabilité pénale du service"
+      - label: "Remplacer l'obligation de schéma pluriannuel"
+      - label: "Garantir l'exonération EAA par un rapport"
+    explanation: >-
+      La responsabilité de publication reste à l'entité ; le consultant outille la démarche.
+    source: "Formations Lowdit — a11y-legal-fondements-v1"
