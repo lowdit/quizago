@@ -1,15 +1,17 @@
-<!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang | default "fr" }}">
+<!doctype html>
+<html lang="{{ site.Language.Lang | default "fr" }}">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ with .Title }}{{ . }} · {{ end }}{{ .Site.Title }}</title>
-  <link rel="stylesheet" href="{{ "css/quizago-standalone-tokens.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/quizago.css" | relURL }}">
+  {{ partial "lowdit/head.html" . }}
+  {{- range slice "components/quiz-drill" "views/drill" "utils" }}
+    {{- with resources.Get (printf "css/%s.css" .) }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{- end }}
+  {{- end }}
+  {{ block "head" . }}{{ end }}
 </head>
-<body class="quizago-standalone lowdit--view-drill">
-  <a class="lowdit-skip-link" href="#lowdit-quiz-main">Aller au quiz</a>
-  <main id="lowdit-quiz-main">
+<body class="lowdit lowdit--view-drill">
+  <div class="skip-links" role="navigation"><a href="#main">{{ i18n "nav-skiplinks-content" | default "Aller au contenu" }}</a></div>
+  <main id="main" class="wrapper region">
     {{ block "main" . }}{{ end }}
   </main>
   {{ block "foot" . }}{{ end }}
