@@ -1,0 +1,3 @@
+# Production / CI : versions épinglées par go.mod.
+[module]
+  workspace = "off"

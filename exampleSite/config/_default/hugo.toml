@@ -1,8 +1,12 @@
 baseURL = "http://localhost:1313/"
 title = "Quizago · obligations légales (démo)"
 defaultContentLanguage = "fr"
-theme = "quizago"
+theme = "github.com/lowdit/quizago"
 
 [params.quizago]
   eyebrow = "Module Hugo Lowdit"
   storageKey = "quizago-obligations-legales-v1"
+
+[module]
+  # Modules Lowdit (quizago, lowdit-kit) résolus sur les dépôts locaux.
+  workspace = "../../bin/hugo.work"
