@@ -1,0 +1,20 @@
+# Changelog — quizago
+
+Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions
+SemVer. Chaque entrée dit **quoi · où · migrer**. « Non publié » = ce que
+reçoivent les sites qui suivent `main`. Politique :
+`lowtech-dev-method/docs/TAGS-MODULES-HUGO.md`.
+
+## Non publié
+
+### Cassé
+
+- **Copies de secours supprimées** (`static/assets/css`) : quizago importe
+  `lowdit-kit` (module Hugo) au lieu d'embarquer la marque.
+  Où : un site qui copiait quizago dans `themes/` sans les modules Hugo.
+  Migrer : charger quizago par chemin de module (`github.com/lowdit/quizago`).
+
+### Ajouté
+
+- Module autonome : n'importe que `lowdit-kit` ; `baseof` court, `<title>` redéfinissable par bloc.
+
