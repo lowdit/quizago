@@ -16,5 +16,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- Feuille du modèle `assets/css/views/drill.css`, venue de `lowdit-kit` (même
+  chemin : transparent).
 - Module autonome : n'importe que `lowdit-kit` ; `baseof` court, `<title>` redéfinissable par bloc.
 
