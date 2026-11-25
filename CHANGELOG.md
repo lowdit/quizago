@@ -21,3 +21,8 @@ reçoivent les sites qui suivent `main`. Politique :
   chemin : transparent).
 - Module autonome : n'importe que `lowdit-kit` ; `baseof` court, `<title>` redéfinissable par bloc.
 
+
+### Corrigé
+
+- `drill.css` lit les rôles du kit (`--lowdit-color-*`) au lieu de la palette
+  Lowdit : une marque déclinée s'y applique. Même rendu pour Lowdit.
