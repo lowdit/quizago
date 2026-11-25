@@ -3,6 +3,9 @@ title = "Quizago · obligations légales (démo)"
 defaultContentLanguage = "fr"
 theme = "github.com/lowdit/quizago"
 
+[params.lowdit]
+  model = "drill"
+
 [params.quizago]
   eyebrow = "Module Hugo Lowdit"
   storageKey = "quizago-obligations-legales-v1"
