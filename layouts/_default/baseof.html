@@ -2,6 +2,7 @@
 <html lang="{{ site.Language.Lang | default "fr" }}">
 <head>
   {{ partial "lowdit/head.html" . }}
+  <title>{{ block "title" . }}{{ if and .Title (not .IsHome) }}{{ .Title }} | {{ end }}{{ site.Title }}{{ end }}</title>
   {{- range slice "components/quiz-drill" "views/drill" "utils" }}
     {{- with resources.Get (printf "css/%s.css" .) }}
   <link rel="stylesheet" href="{{ .RelPermalink }}">
