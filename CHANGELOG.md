@@ -9,6 +9,10 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **`_default/baseof.html` retiré** (coque à part) : quizago utilise la coque
+  du kit (en-tête, navigation, menu mobile). La feuille du drill est chargée
+  par le bloc `head` de l'accueil, le script par le bloc `script`.
+  `exampleSite` : `model = "drill"`.
 - **Copies de secours supprimées** (`static/assets/css`) : quizago importe
   `lowdit-kit` (module Hugo) au lieu d'embarquer la marque.
   Où : un site qui copiait quizago dans `themes/` sans les modules Hugo.
