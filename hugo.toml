@@ -6,3 +6,7 @@ defaultContentLanguage = "fr"
 [module]
   [[module.imports]]
     path = "github.com/lowdit/lowdit-kit"
+
+# Modèle servi par quizago : feuille d'entraînement.
+[params.lowdit.models.drill]
+  sheet = "drill"
