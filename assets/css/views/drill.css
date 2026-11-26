@@ -20,7 +20,7 @@
 }
 
 .lowdit--view-drill .lowdit-header {
-  border-bottom: 1px solid var(--lowdit-border-subtle);
+  border-bottom: 1px solid var(--lowdit-color-line);
   background: var(--lowdit-color-surface);
 }
 
