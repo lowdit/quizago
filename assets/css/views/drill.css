@@ -1,5 +1,5 @@
 /* Vue drill — Quizago : révision QCM, colonne étroite, confiance pédago */
-.lowdit--view-drill {
+.lowdit--model-drill {
   --view-accent: var(--lowdit-accent-quizago, var(--lowdit-color-accent));
   --view-surface-page: var(--lowdit-color-background);
   --lowdit-main-max: 44rem;
@@ -7,33 +7,33 @@
   background: var(--lowdit-color-background);
 }
 
-.lowdit--view-drill .lowdit-page-bg {
+.lowdit--model-drill .lowdit-page-bg {
   background: var(--lowdit-color-background);
 }
 
-.lowdit--view-drill .lowdit-page-bg::before {
+.lowdit--model-drill .lowdit-page-bg::before {
   opacity: 0.06;
 }
 
-.lowdit--view-drill .lowdit-page-bg::after {
+.lowdit--model-drill .lowdit-page-bg::after {
   display: none;
 }
 
-.lowdit--view-drill .lowdit-header {
+.lowdit--model-drill .lowdit-header {
   border-bottom: 1px solid var(--lowdit-color-line);
   background: var(--lowdit-color-surface);
 }
 
-.lowdit--view-drill .lowdit-main {
+.lowdit--model-drill .lowdit-main {
   max-width: var(--lowdit-main-max);
 }
 
-.lowdit--view-drill .lowdit-btn--primary {
+.lowdit--model-drill .lowdit-btn--primary {
   background: var(--lowdit-color-text);
   color: var(--lowdit-color-surface);
 }
 
-.lowdit--view-drill .lowdit-btn--ghost {
+.lowdit--model-drill .lowdit-btn--ghost {
   border-color: var(--lowdit-accent-quizago, var(--lowdit-color-accent));
   color: var(--lowdit-accent-quizago, var(--lowdit-color-accent));
 }
