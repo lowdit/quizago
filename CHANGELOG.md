@@ -9,6 +9,9 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Classe de modèle renommée** : la feuille `assets/css/views/*.css` cible
+  `.lowdit--model-<feuille>` (posée par le kit) au lieu de `.lowdit--view-<feuille>`.
+  Où : CSS d'un site qui ciblait `.lowdit--view-*`. Migrer : renommer à l'identique.
 - **`_default/baseof.html` retiré** (coque à part) : quizago utilise la coque
   du kit (en-tête, navigation, menu mobile). La feuille du drill est chargée
   par le bloc `head` de l'accueil, le script par le bloc `script`.
