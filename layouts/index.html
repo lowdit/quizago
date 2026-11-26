@@ -6,7 +6,7 @@
 {{ end }}
 
 {{ define "main" }}
-  {{- $bank := site.Data.quiz.bank -}}
+  {{- $bank := hugo.Data.quiz.bank -}}
   <div class="lowdit-quiz-app" id="lowdit-quiz-app" data-storage-key="{{ site.Params.quizago.storageKey | default "quizago-run-v1" }}">
     <header class="lowdit-quiz-header">
       <p class="lowdit-quiz-eyebrow">{{ site.Params.quizago.eyebrow | default "Quizago" }}</p>
@@ -51,6 +51,6 @@
 
 {{ define "script" }}
   {{- /* jsonify seul est ré-quoté dans type=application/json (Hugo) → chaîne JSON, pas objet */ -}}
-  <script type="application/json" id="lowdit-quiz-bank-data">{{ site.Data.quiz.bank | jsonify | safeHTML }}</script>
+  <script type="application/json" id="lowdit-quiz-bank-data">{{ hugo.Data.quiz.bank | jsonify | safeHTML }}</script>
   <script src="{{ "js/quizago.js" | relURL }}" defer></script>
 {{ end }}
