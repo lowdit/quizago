@@ -56,4 +56,4 @@ Référence séparée : [a11y.quest](https://a11y.quest/) — pas de fork des 12
 
 ## Méthode
 
-[`lowtech-dev-method/intelligence/dossiers/quiz-drill-formation/`](../lowtech-dev-method/intelligence/dossiers/quiz-drill-formation/README.md)
+`lowtech-dev-method/intelligence/dossiers/quiz-drill-formation/`
