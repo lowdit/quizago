@@ -23,6 +23,12 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **Inscription par données** : `data/lowdit/modules/quizago.yaml` (régions
+  remplies, modèle servi et sa feuille), lu par le kit (`lowdit/modules`) ;
+  remplace la table `[params.lowdit.models.*]` de la config du module
+  (`home`, `sheet`). Un site garde la main par `[params.lowdit.models.<m>]`.
+  Rien à migrer côté site.
+
 - Modèle `drill` déclaré (`[params.lowdit.models.drill]`).
 - Feuille du modèle `assets/css/views/drill.css`, venue de `lowdit-kit` (même
   chemin : transparent).

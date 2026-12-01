@@ -1,0 +1,9 @@
+# Inscription du module dans le kit (lowdit-kit/docs/CSS.md, « Inscription
+# d'un module » ; lu par lowdit/modules). Un site surcharge un réglage par
+# [params.lowdit.models.<modèle>] (sheet, home…), sans recopier ce fichier.
+nom: quizago
+# Région remplie par l'accueil (entraînement).
+regions: [corps]
+modeles:
+  drill:
+    feuille: views/drill
