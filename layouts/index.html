@@ -1,10 +1,5 @@
-{{ define "head" }}
-  {{- /* Feuille du composant drill : chargée par la seule page qui le montre. */ -}}
-  {{- with resources.Get "css/components/quiz-drill.css" }}
-  <link rel="stylesheet" href="{{ .RelPermalink }}">
-  {{- end }}
-{{ end }}
-
+{{- /* Feuille du composant drill : déclarée (data/lowdit/modules/quizago.yaml,
+     feuilles), chargée par le kit sur cette seule page. */ -}}
 {{ define "main" }}
   {{- $bank := hugo.Data.quiz.bank -}}
   <div class="lowdit-quiz-app" id="lowdit-quiz-app" data-storage-key="{{ site.Params.quizago.storageKey | default "quizago-run-v1" }}">
