@@ -21,8 +21,21 @@ reçoivent les sites qui suivent `main`. Politique :
   Où : un site qui copiait quizago dans `themes/` sans les modules Hugo.
   Migrer : charger quizago par chemin de module (`github.com/lowdit/quizago`).
 
+- **Accent de module retiré** (D7) : le drill lit le rôle
+  `--lowdit-color-accent` au lieu de `--lowdit-accent-quizago` (même
+  violet avec la marque par défaut). Où : un site qui posait
+  `--lowdit-accent-quizago`. Migrer : décliner `accent` dans sa marque.
+- **Règles mortes retirées** de `views/drill.css` : `body.quizago-standalone`
+  (classe jamais posée) et les variables `--view-accent`,
+  `--view-surface-page` (jamais lues).
+
 ### Ajouté
 
+- **Composant drill repris du kit** : `assets/css/components/drill.css`
+  (ex-`lowdit-kit` `components/quiz-drill.css`, déprécié), **feuille de page
+  déclarée** dans `data/lowdit/modules/quizago.yaml` (`feuilles`, couche
+  `patterns`, accueil seulement) : plus de `<link>` dans `layouts/index.html`.
+  Rendu inchangé (styles calculés, défaut et `couches`). Rien à migrer.
 - **Inscription par données** : `data/lowdit/modules/quizago.yaml` (régions
   remplies, modèle servi et sa feuille), lu par le kit (`lowdit/modules`) ;
   remplace la table `[params.lowdit.models.*]` de la config du module
