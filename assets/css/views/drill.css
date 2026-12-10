@@ -1,37 +1,37 @@
 /* Vue drill — Quizago : révision QCM, colonne étroite, confiance pédago */
-.lowdit--model-drill {
+.model-drill {
   --lowdit-main-max: 44rem;
   --lowdit-quiz-max: 42rem;
   background: var(--lowdit-color-background);
 }
 
-.lowdit--model-drill .lowdit-page-bg {
+.model-drill .lowdit-page-bg {
   background: var(--lowdit-color-background);
 }
 
-.lowdit--model-drill .lowdit-page-bg::before {
+.model-drill .lowdit-page-bg::before {
   opacity: 0.06;
 }
 
-.lowdit--model-drill .lowdit-page-bg::after {
+.model-drill .lowdit-page-bg::after {
   display: none;
 }
 
-.lowdit--model-drill .lowdit-header {
+.model-drill .lowdit-header {
   border-bottom: 1px solid var(--lowdit-color-line);
   background: var(--lowdit-color-surface);
 }
 
-.lowdit--model-drill .lowdit-main {
+.model-drill .lowdit-main {
   max-width: var(--lowdit-main-max);
 }
 
-.lowdit--model-drill .lowdit-btn--primary {
+.model-drill .lowdit-btn--primary {
   background: var(--lowdit-color-text);
   color: var(--lowdit-color-surface);
 }
 
-.lowdit--model-drill .lowdit-btn--ghost {
+.model-drill .lowdit-btn--ghost {
   border-color: var(--lowdit-color-accent);
   color: var(--lowdit-color-accent);
 }
