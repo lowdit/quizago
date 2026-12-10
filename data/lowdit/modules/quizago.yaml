@@ -6,6 +6,7 @@ nom: quizago
 regions: [corps]
 modeles:
   drill:
+    libelle: Entraînement
     feuille: views/drill
 # Feuille de page (lowdit-kit docs/CSS.md, « Feuilles de page ») : le
 # composant drill, sur l'accueil seulement (layouts/index.html).
