@@ -31,10 +31,21 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **Drill en partial réutilisable** : `layouts/_partials/quizago/drill.html`
+  (argument `bank` + `storageKey`), appelé par `layouts/index.html` ; la feuille
+  `components/drill` se déclare par `quand: { demande: true }` au lieu de
+  l'accueil. Où : un site qui comptait sur la feuille au seul accueil doit la
+  demander. Migrer : front matter `lowdit: { feuilles: [components/drill] }` +
+  appel du partial.
+- **Sous-échantillonnage des choix** : champ `pick` (`meta` ou question, la
+  question prime) pour n'afficher que N options en gardant toutes les bonnes
+  réponses et en tirant les leurres au sort ; champ `why` par choix, repris
+  dans la correction. Où : banques `data/quiz/bank.yaml`. Migrer : rien, une
+  banque sans `pick` s'affiche comme avant.
 - **Composant drill repris du kit** : `assets/css/components/drill.css`
   (ex-`lowdit-kit` `components/quiz-drill.css`, déprécié), **feuille de page
   déclarée** dans `data/lowdit/modules/quizago.yaml` (`feuilles`, couche
-  `patterns`, accueil seulement) : plus de `<link>` dans `layouts/index.html`.
+  `patterns`, sur la page qui la demande) : plus de `<link>` dans `layouts/index.html`.
   Rendu inchangé (styles calculés, défaut et `couches`). Rien à migrer.
 - **Inscription par données** : `data/lowdit/modules/quizago.yaml` (régions
   remplies, modèle servi et sa feuille), lu par le kit (`lowdit/modules`) ;

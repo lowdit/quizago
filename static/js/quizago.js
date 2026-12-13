@@ -24,7 +24,8 @@
     streak: 0,
     bestStreak: 0,
     picked: null,
-    locked: false
+    locked: false,
+    displayed: []
   };
 
   var el = {
@@ -90,6 +91,30 @@
     return a;
   }
 
+  /**
+   * Choix affichés : toutes les bonnes réponses, complétées par des leurres
+   * tirés au sort. `pick` (question ou meta) fixe le nombre d'options ;
+   * sans lui, tous les choix s'affichent comme avant.
+   */
+  function pickChoices(q) {
+    var all = (q.choices || []).slice();
+    var want = parseInt(q.pick != null ? q.pick : (bank.meta && bank.meta.pick), 10);
+    if (isNaN(want)) want = parseInt(bank.meta && bank.meta.pick, 10);
+    if (!want || want <= 0 || all.length <= want) return all;
+    var right = [];
+    var wrong = [];
+    all.forEach(function (choice) {
+      if (choice.correct) right.push(choice);
+      else wrong.push(choice);
+    });
+    var shown = right.slice();
+    // Au moins un leurre quand il en existe : avec autant de bonnes réponses
+    // que `pick`, la question deviendrait impossible à rater.
+    var fill = Math.max(1, want - shown.length);
+    shown = shown.concat(shuffle(wrong).slice(0, fill));
+    return shuffle(shown);
+  }
+
   function ensureOrder() {
     if (state.order.length !== questions.length) {
       state.order = shuffle(questions.map(function (_, i) { return i; }));
@@ -140,7 +165,8 @@
     el.title.textContent = q.question;
 
     clearChoices();
-  (q.choices || []).forEach(function (choice, idx) {
+    state.displayed = pickChoices(q);
+    state.displayed.forEach(function (choice, idx) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'lowdit-quiz-choice';
@@ -175,7 +201,7 @@
     var choiceNodes = el.choices.querySelectorAll('.lowdit-quiz-choice');
     choiceNodes.forEach(function (node, i) {
       node.disabled = true;
-      if (q.choices[i] && q.choices[i].correct) node.classList.add('is-correct');
+      if (state.displayed[i] && state.displayed[i].correct) node.classList.add('is-correct');
       if (i === state.picked && !ok) node.classList.add('is-wrong');
     });
 
@@ -184,19 +210,29 @@
 
     el.result.hidden = false;
     el.resultTitle.textContent = ok ? 'Correct' : 'Pas tout à fait';
-    var text = q.explanation || '';
-    if (q.source) {
-      text += (text ? ' ' : '') + 'Source : ' + q.source;
+    var parts = [];
+    if (q.explanation) parts.push(q.explanation);
+    var pickedChoice = state.displayed[state.picked];
+    var rightChoice = null;
+    state.displayed.forEach(function (choice) {
+      if (choice.correct && !rightChoice) rightChoice = choice;
+    });
+    if (pickedChoice && pickedChoice.why) {
+      parts.push('« ' + pickedChoice.label + ' » : ' + pickedChoice.why);
     }
-    el.resultText.textContent = text;
+    if (rightChoice && rightChoice !== pickedChoice && rightChoice.why) {
+      parts.push('« ' + rightChoice.label + ' » : ' + rightChoice.why);
+    }
+    if (q.source) parts.push('Source : ' + q.source);
+    el.resultText.textContent = parts.join(' ');
     el.resultTitle.focus();
   }
 
   el.check.addEventListener('click', function () {
     if (state.picked === null || state.locked) return;
     var q = questions[state.order[state.cursor]];
-    var ok = !!(q.choices[state.picked] && q.choices[state.picked].correct);
-    showResult(ok, q);
+    var picked = state.displayed[state.picked];
+    showResult(!!(picked && picked.correct), q);
   });
 
   el.next.addEventListener('click', function () {

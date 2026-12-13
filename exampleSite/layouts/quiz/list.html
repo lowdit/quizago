@@ -1,0 +1,5 @@
+{{ define "main" }}
+  {{ partial "quizago/drill.html" (dict
+       "bank" hugo.Data.quiz.bank
+       "storageKey" "quizago-example-quiz-page") }}
+{{ end }}

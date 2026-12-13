@@ -9,8 +9,9 @@ modeles:
     libelle: Entraînement
     feuille: views/drill
 # Feuille de page (lowdit-kit docs/CSS.md, « Feuilles de page ») : le
-# composant drill, sur l'accueil seulement (layouts/index.html).
+# composant drill, sur les pages qui le demandent
+# (front matter : lowdit: { feuilles: [components/drill] }).
 feuilles:
   - feuille: components/drill
     couche: patterns
-    quand: { accueil: true }
+    quand: { demande: true }

@@ -3,6 +3,7 @@ meta:
   description: >-
     Révision du cadre juridique français et européen : qui est concerné, déclaration,
     schémas, différence obligation / RGAA / WCAG. Contenu pédagogique Lowdit — pas un avis juridique.
+  pick: 4
   externalDrill:
     label: "Drill technique WAS/WCAG (EN) — a11y.quest"
     url: "https://a11y.quest/"
@@ -12,11 +13,21 @@ questions:
     theme: Union européenne
     question: "La directive « Web accessibility » (UE 2016/2102) vise surtout…"
     choices:
-      - label: "Les sites et applications mobiles du secteur public"
+      - label: "Les sites et applications mobiles des organismes du secteur public"
         correct: true
-      - label: "Tous les sites commerciaux français, sans exception"
-      - label: "Uniquement les documents PDF signés"
-      - label: "Le remplacement du RGAA par WCAG 3.0"
+        why: "C'est le socle historique de la directive WAD."
+      - label: "Toutes les boutiques en ligne de l'Union européenne"
+        why: "Le commerce relève d'autres cadres, pas de la WAD."
+      - label: "Uniquement les documents PDF publiés par les ministères"
+        why: "Les documents sont couverts quand le site l'est, mais la directive vise d'abord les sites et apps."
+      - label: "Les sites publics et les grandes plateformes privées de réseaux sociaux"
+        why: "Les plateformes privées ne sont pas le périmètre de la WAD."
+      - label: "Tout site ayant un nom de domaine en .eu"
+        why: "Le domaine ne définit pas le périmètre : c'est l'organisme et son secteur."
+      - label: "Toutes les applications mobiles privées, sans seuil de taille"
+        why: "Non : la WAD vise le secteur public ; l'EAA couvre certains privés, autrement."
+      - label: "Uniquement les intranets de l'État"
+        why: "Trop étroit : la directive couvre les sites et apps du secteur public en général."
     explanation: >-
       Le périmètre historique WAD concerne les organismes du secteur public ; les privés
       relèvent d'autres cadres (ex. EAA selon activités).
@@ -66,13 +77,23 @@ questions:
 
   - id: leg-rgaa-vs-obligation
     theme: Normes vs droit
-    question: "« Notre site est conforme au RGAA » implique automatiquement…"
+    question: "Un client affirme : « Notre site est conforme RGAA, donc tout est réglé. » Que vérifies-tu en premier ?"
     choices:
-      - label: "Rien de tel sans croiser le périmètre légal et contractuel du client"
+      - label: "Le périmètre légal et contractuel : quel secteur, quel contrat, quelle commande ?"
         correct: true
-      - label: "L'exonération de toute obligation EAA"
-      - label: "Un certificat Arcom valable 10 ans"
-      - label: "L'absence de besoin de déclaration d'accessibilité"
+        why: "La conformité technique ne dit rien de la couverture juridique."
+      - label: "Rien : la conformité RGAA couvre forcément l'EAA et la loi française"
+        why: "Non : ce sont des cadres distincts qui peuvent se cumuler."
+      - label: "Uniquement la déclaration d'accessibilité"
+        why: "Utile, mais elle ne reflète ni les clauses contractuelles ni le champ de l'EAA."
+      - label: "Si le site est en .fr"
+        why: "Le domaine n'établit pas qui est l'organisme ni ses obligations."
+      - label: "La version du RGAA utilisée pour l'audit"
+        why: "Utile pour lire le rapport, mais une version de référentiel ne détermine pas les obligations applicables."
+      - label: "L'hébergement du site en France"
+        why: "Le lieu d'hébergement ne définit ni l'organisme responsable ni son périmètre légal."
+      - label: "Le passage du code au validateur W3C"
+        why: "Validité du code ≠ conformité accessibilité : ce sont des contrôles différents."
     explanation: >-
       Conformité technique et couverture juridique ne se confondent pas : secteur, contrat,
       commande publique et produit peuvent ajouter des exigences.
@@ -107,13 +128,23 @@ questions:
 
   - id: leg-declaration-piege
     theme: Déclaration
-    question: "Une erreur fréquente sur la déclaration d'accessibilité est de…"
+    question: "Une collectivité te montre sa déclaration d'accessibilité : « 100 % conforme », aucune non-conformité mentionnée. Que fais-tu en premier ?"
     choices:
-      - label: "Confondre « déclaration publiée » et « service 100 % conforme »"
+      - label: "Demander l'audit qui fonde ces chiffres et documenter les non-conformités constatées"
         correct: true
-      - label: "Y indiquer le référentiel utilisé"
-      - label: "Y préciser une date de mise à jour"
-      - label: "Y mentionner un mécanisme de signalement"
+        why: "La déclaration décrit un état audité ou estimé ; sans preuve, un 100 % n'est qu'une affirmation."
+      - label: "Valider en ligne : 100 % signifie que tout est fait"
+        why: "La déclaration n'est pas un certificat, et un taux affiché ne prouve rien."
+      - label: "Refaire un audit complet avant toute publication"
+        why: "Pas la première étape : vérifier l'existant coûte moins cher avant de relancer un audit."
+      - label: "Supprimer la déclaration tant qu'il reste une non-conformité"
+        why: "Au contraire : la déclaration doit exister et peut assumer des non-conformités."
+      - label: "Notifier l'Arcom immédiatement"
+        why: "Rien n'établit un manquement à ce stade ; l'Arcom contrôle et sanctionne, ce n'est pas un réflexe de doute."
+      - label: "Remplacer le taux par « conforme RGAA AAA »"
+        why: "Ce serait une surpromesse encore moins prouvée que le 100 %."
+      - label: "Ajouter seulement la date du jour à la déclaration"
+        why: "Cela ne corrige pas le problème de fond : l'absence de preuve."
     explanation: >-
       La déclaration décrit un état audité ou estimé, avec des non-conformités possibles.
     source: "https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/"
@@ -172,26 +203,46 @@ questions:
 
   - id: leg-marches-publics
     theme: Commande publique
-    question: "En commande publique, l'accessibilité numérique peut se traduire par…"
+    question: "Un service d'achat public rédige une clause d'accessibilité pour un nouveau site. Quelle formulation privilégier ?"
     choices:
-      - label: "Des exigences ou clauses dans les marchés et cahiers des charges"
+      - label: "Un niveau attendu explicite (ex. RGAA AA), une preuve d'audit et des pénalités"
         correct: true
-      - label: "L'interdiction de mentionner le RGAA"
-      - label: "Une délégation systématique au seul prestataire sans lien contractuel"
-      - label: "L'exemption totale des intranets"
+        why: "Mesurable, vérifiable et avec un levier contractuel : c'est ce qui rend la clause opérante."
+      - label: "« Le prestataire s'engage à faire de son mieux en accessibilité »"
+        why: "Sans niveau mesurable ni sanction, c'est inapplicable."
+      - label: "« Le site devra être 100 % conforme »"
+        why: "100 % sans référentiel ni méthode d'évaluation n'est pas vérifiable."
+      - label: "« Le prestataire fournira une déclaration d'accessibilité »"
+        why: "Nécessaire mais insuffisant : la déclaration doit pouvoir être fondée sur un audit."
+      - label: "« L'accessibilité sera vérifiée après livraison, sans retenue de garantie »"
+        why: "Sans retenue ni pénalité, aucun levier si le résultat manque."
+      - label: "« Le RGAA est interdit comme référence »"
+        why: "Contraire au cadre français : le RGAA est justement le référentiel opérationnel."
+      - label: "« Rien n'est exigé : la loi s'applique de toute façon »"
+        why: "Le marché est le levier pour rendre l'obligation concrète et contrôlable."
     explanation: >-
       L'achat public est un levier : contractualiser le niveau attendu, pas seulement « faire joli ».
     source: "https://accessibilite.numerique.gouv.fr/"
 
   - id: leg-consultant-role
     theme: Métier
-    question: "Dans ce cadre, le rôle typique d'un consultant accessibilité vis-à-vis de la déclaration est…"
+    question: "Un client te demande de « signer » sa déclaration d'accessibilité. Quelle est ta meilleure réponse ?"
     choices:
-      - label: "Aider à interpréter, documenter et prioriser — pas signer à la place du responsable"
+      - label: "L'aider à interpréter, documenter et prioriser, la responsabilité restant à l'entité"
         correct: true
-      - label: "Porter seul la responsabilité pénale du service"
-      - label: "Remplacer l'obligation de schéma pluriannuel"
-      - label: "Garantir l'exonération EAA par un rapport"
+        why: "Le consultant outille la démarche ; la publication engage l'organisme responsable."
+      - label: "Signer : c'est un document technique, pas juridique"
+        why: "Même technique, la déclaration engage l'entité : signer à sa place fait du prestataire le garant d'un état qu'il ne maîtrise pas."
+      - label: "Refuser tout contact avec la déclaration"
+        why: "Trop rigide : on peut accompagner sans signer à la place du responsable."
+      - label: "Signer, avec une clause de transfert de responsabilité au contrat"
+        why: "Un contrat ne déplace pas l'obligation de publication : la déclaration reste celle de l'entité."
+      - label: "Fournir un « certificat de conformité » maison"
+        why: "Il n'est pas opposable et ne remplace pas la déclaration officielle."
+      - label: "Remplacer le responsable par le prestataire dans la déclaration"
+        why: "Incorrect : la responsabilité de publication reste à l'entité."
+      - label: "Demander au client de retirer sa déclaration en attendant d'être conforme"
+        why: "La déclaration doit rester publiée, y compris avec des non-conformités assumées."
     explanation: >-
       La responsabilité de publication reste à l'entité ; le consultant outille la démarche.
     source: "Formations Lowdit — a11y-legal-fondements-v1"
