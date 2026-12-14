@@ -31,6 +31,11 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **Plusieurs drills par page** : le moteur s'initialise par racine
+  `.lowdit-quiz-app` (attributs `data-quiz`, plus d'`id` fixes), chargement
+  idempotent, et argument `titleTag` (`h2` sur une page qui porte son `h1`).
+  Où : une page avec plusieurs `partial "quizago/drill.html"`. Migrer : rien,
+  une instance par page se comporte comme avant.
 - **Drill en partial réutilisable** : `layouts/_partials/quizago/drill.html`
   (argument `bank` + `storageKey`), appelé par `layouts/index.html` ; la feuille
   `components/drill` se déclare par `quand: { demande: true }` au lieu de

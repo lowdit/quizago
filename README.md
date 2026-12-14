@@ -48,11 +48,12 @@ Quatre pièces, et le drill vit sur la page de ton choix :
    {{ end }}
    ```
 
-Une seule instance de drill par page (les `id` sont fixes), et un
-`storageKey` distinct par site ou par banque : le score est gardé en
-`localStorage`. Le bouton « Nouvelle session » de la page efface cette
-progression locale ; ajouter, retirer ou modifier l'intitulé d'une question
-la remet aussi à zéro (pas les choix ni les `why`).
+Plusieurs drills par page sont possibles (le moteur s'initialise par
+`.lowdit-quiz-app`), mais chacun doit avoir son propre `storageKey` : le score
+est gardé en `localStorage` sous cette clé. Le bouton « Nouvelle session »
+efface cette progression locale ; ajouter, retirer ou modifier l'intitulé
+d'une question la remet aussi à zéro (pas les choix ni les `why`).
+`titleTag` permet `h2` quand la page porte déjà son `h1`.
 
 ## Banque de questions
 
