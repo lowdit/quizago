@@ -50,7 +50,9 @@ Quatre pièces, et le drill vit sur la page de ton choix :
 
 Une seule instance de drill par page (les `id` sont fixes), et un
 `storageKey` distinct par site ou par banque : le score est gardé en
-`localStorage`.
+`localStorage`. Le bouton « Nouvelle session » de la page efface cette
+progression locale ; ajouter, retirer ou modifier l'intitulé d'une question
+la remet aussi à zéro (pas les choix ni les `why`).
 
 ## Banque de questions
 

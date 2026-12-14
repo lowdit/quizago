@@ -45,24 +45,36 @@
     choices: document.getElementById('lowdit-quiz-choices'),
     check: document.getElementById('lowdit-quiz-check'),
     next: document.getElementById('lowdit-quiz-next'),
+    reset: document.getElementById('lowdit-quiz-reset'),
     resultTitle: document.getElementById('lowdit-quiz-result-title'),
     resultText: document.getElementById('lowdit-quiz-result-text')
   };
+
+  /** Identité de la banque : si son contenu change, la session repart de zéro. */
+  function bankFingerprint() {
+    var lines = [];
+    for (var i = 0; i < questions.length; i++) {
+      lines.push((questions[i].id || '') + '|' + (questions[i].question || ''));
+    }
+    return lines.join('\n');
+  }
+
+  var RUN_VERSION = 2;
 
   function loadRun() {
     try {
       var raw = localStorage.getItem(storageKey);
       if (!raw) return;
       var saved = JSON.parse(raw);
-      if (saved && typeof saved === 'object') {
-        state.answered = saved.answered || 0;
-        state.correct = saved.correct || 0;
-        state.streak = saved.streak || 0;
-        state.bestStreak = saved.bestStreak || 0;
-        if (Array.isArray(saved.order) && saved.order.length === questions.length) {
-          state.order = saved.order;
-          state.cursor = Math.min(saved.cursor || 0, state.order.length);
-        }
+      // Pas de cliquet : une ancienne version ou une autre banque = nouvelle session.
+      if (!saved || typeof saved !== 'object' || saved.v !== RUN_VERSION || saved.bank !== bankFingerprint()) return;
+      state.answered = saved.answered || 0;
+      state.correct = saved.correct || 0;
+      state.bestStreak = saved.bestStreak || 0;
+      // La série en cours est une affaire de session : elle ne survit pas au rechargement.
+      if (Array.isArray(saved.order) && saved.order.length === questions.length) {
+        state.order = saved.order;
+        state.cursor = Math.max(0, Math.min(saved.cursor || 0, state.order.length));
       }
     } catch (e) { /* ignore */ }
   }
@@ -70,14 +82,28 @@
   function saveRun() {
     try {
       localStorage.setItem(storageKey, JSON.stringify({
+        v: RUN_VERSION,
+        bank: bankFingerprint(),
         order: state.order,
         cursor: state.cursor,
         answered: state.answered,
         correct: state.correct,
-        streak: state.streak,
         bestStreak: state.bestStreak
       }));
     } catch (e) { /* ignore */ }
+  }
+
+  function resetRun() {
+    try { localStorage.removeItem(storageKey); } catch (e) { /* ignore */ }
+    state.order = [];
+    state.cursor = 0;
+    state.answered = 0;
+    state.correct = 0;
+    state.streak = 0;
+    state.bestStreak = 0;
+    renderStats();
+    renderQuestion();
+    el.title.focus();
   }
 
   function shuffle(arr) {
@@ -183,6 +209,7 @@
       });
       el.choices.appendChild(btn);
     });
+    saveRun();
   }
 
   function showResult(ok, q) {
@@ -213,16 +240,13 @@
     var parts = [];
     if (q.explanation) parts.push(q.explanation);
     var pickedChoice = state.displayed[state.picked];
-    var rightChoice = null;
-    state.displayed.forEach(function (choice) {
-      if (choice.correct && !rightChoice) rightChoice = choice;
-    });
     if (pickedChoice && pickedChoice.why) {
       parts.push('« ' + pickedChoice.label + ' » : ' + pickedChoice.why);
     }
-    if (rightChoice && rightChoice !== pickedChoice && rightChoice.why) {
-      parts.push('« ' + rightChoice.label + ' » : ' + rightChoice.why);
-    }
+    state.displayed.forEach(function (choice) {
+      if (!choice.correct || choice === pickedChoice || !choice.why) return;
+      parts.push('« ' + choice.label + ' » : ' + choice.why);
+    });
     if (q.source) parts.push('Source : ' + q.source);
     el.resultText.textContent = parts.join(' ');
     el.resultTitle.focus();
@@ -240,6 +264,8 @@
     renderQuestion();
     el.title.focus();
   });
+
+  if (el.reset) el.reset.addEventListener('click', resetRun);
 
   loadRun();
   renderStats();

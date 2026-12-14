@@ -39,9 +39,13 @@ questions:
     choices:
       - label: "Certains produits et services numériques sur le marché intérieur"
         correct: true
+        why: "L'EAA est un texte de marché : il vise des catégories de produits et services, publics ou privés qui les fournissent."
       - label: "L'abolition de la déclaration d'accessibilité pour le secteur public"
+        why: "Il ne supprime rien du socle existant : il élargit le champ en complément."
       - label: "Le RGAA seulement pour l'administration fédérale"
+        why: "Le RGAA est un référentiel français ; l'EAA est européen et ne se limite pas à une administration."
       - label: "Les normes ISO de cybersécurité"
+        why: "L'EAA vise l'accessibilité, pas la cybersécurité."
     explanation: >-
       L'EAA élargit les obligations vers le marché (selon catégories), en complément du
       socle « services publics en ligne ».
@@ -53,9 +57,13 @@ questions:
     choices:
       - label: "Les services de communication au public en ligne des personnes morales de droit public"
         correct: true
+        why: "C'est le socle SCPN du secteur public, précisé par décrets et arrêtés."
       - label: "Les blogs personnels hébergés à l'étranger"
+        why: "Un particulier à l'étranger n'est pas visé par ce socle."
       - label: "Les applications mobiles B2B non présentes en magasin"
+        why: "Ce n'est pas le cœur du périmètre : les obligations précises sont fixées par les textes d'application."
       - label: "Les réseaux sociaux privés uniquement"
+        why: "Trop étroit : l'article vise les SCPN du secteur public, pas un type de service particulier."
     explanation: >-
       C'est le socle « SCPN » du secteur public ; le détail opérationnel est précisé par
       décrets, arrêtés et le portail accessibilite.numerique.gouv.fr.
@@ -67,9 +75,13 @@ questions:
     choices:
       - label: "Un référentiel technique pour contrôler et documenter l'accessibilité"
         correct: true
+        why: "Il opérationnalise WCAG avec des critères, des tests et un glossaire français."
       - label: "Une loi organique qui remplace le Code pénal"
+        why: "Un référentiel n'est pas une loi : il décrit comment évaluer, pas ce qui est punissable."
       - label: "Une certification unique obligatoire pour tout site .fr"
+        why: "Aucune certification unique de ce type n'existe, et le domaine .fr ne crée pas d'obligation en soi."
       - label: "Un équivalent strict du seul EN 301 549 sans lien avec WCAG"
+        why: "Au contraire : le RGAA s'appuie sur WCAG et s'articule avec l'EN 301 549."
     explanation: >-
       Le RGAA opérationnalise WCAG dans un cadre français (tests, glossaire) ; la loi dit
       qui doit agir, le référentiel dit comment évaluer.
@@ -105,9 +117,13 @@ questions:
     choices:
       - label: "Critères internationaux mesurables d'accessibilité des contenus"
         correct: true
+        why: "C'est le socle technique international dont les référentiels nationaux déclinent les critères."
       - label: "Sanctions administratives en France"
+        why: "Les sanctions viennent des autorités nationales, pas du W3C."
       - label: "Texte du schéma pluriannuel"
+        why: "Le schéma pluriannuel est un document d'organisation, pas une norme technique."
       - label: "Substitut à la déclaration sur le site client"
+        why: "La déclaration est une obligation de transparence ; WCAG ne la remplace pas."
     explanation: >-
       WCAG décrit le « comment » technique ; les obligations opposables viennent des textes
       nationaux et européens.
@@ -119,9 +135,13 @@ questions:
     choices:
       - label: "Rendre visible l'état déclaré et un canal de contact / feedback"
         correct: true
+        why: "C'est une obligation de transparence, avec un moyen de signalement."
       - label: "Prouver une conformité totale sans réserve"
+        why: "La déclaration peut assumer des non-conformités : ce n'est pas un certificat."
       - label: "Remplacer toute preuve d'audit"
+        why: "Elle s'appuie sur un audit ou une évaluation, elle ne s'y substitue pas."
       - label: "Éviter la publication d'un schéma pluriannuel"
+        why: "Ce sont deux obligations distinctes et cumulatives."
     explanation: >-
       C'est une obligation de transparence pour les entités concernées — pas un certificat.
     source: "https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/"
@@ -155,9 +175,13 @@ questions:
     choices:
       - label: "Planifie la démarche sur plusieurs années pour l'entité concernée"
         correct: true
+        why: "Il donne le cap organisationnel de la démarche."
       - label: "Liste uniquement les pages HTML validées XHTML"
+        why: "Un schéma planifie des actions, il n'inventorie pas des pages validées."
       - label: "Tient lieu de résultat d'audit unique"
+        why: "Il ne remplace ni les contrôles ni la déclaration."
       - label: "Est réservé aux entreprises privées hors EAA"
+        why: "Il concerne les organismes soumis aux obligations françaises, pas seulement des privés hors EAA."
     explanation: >-
       Il cadre la trajectoire organisationnelle ; il ne remplace pas les contrôles ni la déclaration.
     source: "https://accessibilite.numerique.gouv.fr/obligations/schema-pluriannuel/"
@@ -168,9 +192,13 @@ questions:
     choices:
       - label: "Préciser les actions de l'année en cours dans la continuité du pluriannuel"
         correct: true
+        why: "Le pluriannuel donne le cap, l'annuel la feuille de route opérationnelle."
       - label: "Supprimer la déclaration d'accessibilité"
+        why: "La déclaration reste obligatoire."
       - label: "Remplacer le RGAA par WCAG"
+        why: "On ne change pas de référentiel par un schéma annuel."
       - label: "Notifier la CNIL uniquement"
+        why: "La CNIL n'est pas l'objet du schéma d'accessibilité."
     explanation: >-
       Pluriannuel = cap ; annuel = feuille de route opérationnelle de l'exercice.
     source: "https://accessibilite.numerique.gouv.fr/obligations/schema-annuel/"
@@ -181,9 +209,13 @@ questions:
     choices:
       - label: "De la participation des personnes handicapées à la vie sociale"
         correct: true
+        why: "C'est un cadre de droits de la personne : l'accessibilité sert l'égalité de participation."
       - label: "Du seul audit RGAA des ministères"
+        why: "Un audit est un outil, pas la finalité de la convention."
       - label: "De sanctions Arcom immédiates sur tous les sites"
+        why: "La CRPD ne fixe pas de sanctions : les lois et directives en déclinent les effets."
       - label: "D'une norme ISO de développement logiciel"
+        why: "La CRPD n'est pas une norme technique."
     explanation: >-
       C'est un fondement « droits de la personne » ; les lois et directives en déclinent les effets.
     source: "https://www.ohchr.org/fr/instruments-mechanisms/instruments/convention-rights-persons-disabilities"
@@ -194,9 +226,13 @@ questions:
     choices:
       - label: "Permettre de signaler un problème d'accessibilité rencontré sur le service"
         correct: true
+        why: "L'usager doit pouvoir alerter l'organisme responsable."
       - label: "Collecter des cookies marketing"
+        why: "Ce serait un détournement : le feedback sert l'accessibilité, pas le pistage."
       - label: "Publier automatiquement le schéma pluriannuel"
+        why: "Les deux obligations sont indépendantes."
       - label: "Remplacer la charte graphique"
+        why: "Sans lien : c'est un canal de signalement."
     explanation: >-
       Complète la transparence : l'usager doit pouvoir alerter l'organisme responsable.
     source: "https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/"

@@ -61,5 +61,16 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Corrigé
 
+- **État de session sans cliquet** : la position est enregistrée à chaque
+  question affichée ; la session est liée à une empreinte de la banque (ajout,
+  retrait ou changement d'intitulé d'une question = compteurs remis à zéro), la
+  série en cours ne survit plus au rechargement, et un bouton « Nouvelle
+  session » efface le stockage local.
+  Où : `static/js/quizago.js`, `layouts/_partials/quizago/drill.html`.
+  Migrer : rien (l'ancien enregistrement est ignoré, la session repart à zéro).
+- **Correction homogène** : `why` sur chaque choix des 9 autres questions de
+  la banque d'exemple (toutes les questions expliquent maintenant chaque
+  option, juste ou fausse).
+
 - `drill.css` lit les rôles du kit (`--lowdit-color-*`) au lieu de la palette
   Lowdit : une marque déclinée s'y applique. Même rendu pour Lowdit.
