@@ -18,7 +18,7 @@
   margin: 0;
   font-size: var(--lowdit-type-xs, 0.75rem);
   font-weight: 700;
-  letter-spacing: var(--lowdit-tracking-eyebrow, 0.06em);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--lowdit-color-text-subtle);
 }
